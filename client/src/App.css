@@ -1,7 +1,7 @@
 body {
   margin: 0;
-  font-family: 'Arial', sans-serif;
-  background: linear-gradient(to bottom, #89f7fe, #66a6ff);
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0D1B2A, #1B263B);
   min-height: 100vh;
   display: flex;
   justify-content: center;
@@ -9,53 +9,113 @@ body {
 }
 
 .app {
-  background: rgba(255, 255, 255, 0.8);
-  padding: 2rem 3rem;
+  background: #1B263B;
+  color: #E0E1DD;
+  padding: 2rem;
   border-radius: 20px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-  text-align: center;
-  max-width: 400px;
+  max-width: 500px;
   width: 100%;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  transition: transform 0.3s ease;
 }
 
-input {
+.app:hover {
+  transform: translateY(-5px);
+}
+
+.title {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #FFD166;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.tab {
   padding: 0.5rem 1rem;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+.tab.active {
+  border-bottom: 3px solid #06B6D4;
+  color: #06B6D4;
+}
+
+.input-section {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+input, select {
+  padding: 0.6rem 1rem;
   font-size: 1rem;
   border-radius: 10px;
-  border: 1px solid #ccc;
-  margin-right: 0.5rem;
+  border: 1px solid #06B6D4;
+  background: #0D1B2A;
+  color: #E0E1DD;
   outline: none;
+  transition: all 0.3s ease;
+}
+
+input:focus, select:focus {
+  border-color: #FFD166;
+  box-shadow: 0 0 10px #06B6D4;
 }
 
 button {
-  padding: 0.5rem 1rem;
+  padding: 0.7rem 1.5rem;
   font-size: 1rem;
-  border-radius: 10px;
+  border-radius: 12px;
   border: none;
-  background-color: #66a6ff;
-  color: white;
+  background: linear-gradient(90deg, #06B6D4, #FFD166);
+  color: #1B263B;
   cursor: pointer;
-  transition: background 0.3s;
+  font-weight: bold;
+  transition: all 0.3s ease;
 }
 
 button:hover {
-  background-color: #89f7fe;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #06B6D4;
 }
 
 .weather-card {
   margin-top: 1.5rem;
-  padding: 1rem;
+  padding: 1.5rem;
   border-radius: 15px;
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  background: #0D1B2A;
+  box-shadow: 0 5px 25px rgba(6,182,212,0.3);
+  animation: fadeIn 0.5s ease forwards;
 }
 
 .weather-card img {
-  width: 100px;
-  height: 100px;
+  width: 120px;
+  height: 120px;
+  margin: 0.5rem 0;
 }
 
-.weather-card p {
-  margin: 0.3rem 0;
-  font-size: 1.1rem;
+.error {
+  color: #FF6B6B;
+  margin-top: 0.8rem;
+  font-weight: bold;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-card {
+  animation: fadeIn 0.5s ease;
 }
