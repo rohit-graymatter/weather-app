@@ -14,7 +14,7 @@ function App() {
     }
 
     try {
-      const res = await axios.get(`http://localhost:5000/weather?city=${city}`);
+      const res = await axios.get(`https://weather-app-backend-4i3o.onrender.com/weather?city=${city}`);
       setWeather(res.data);
       setError("");
     } catch (err) {
